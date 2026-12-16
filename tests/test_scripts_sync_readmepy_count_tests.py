@@ -48,9 +48,11 @@ class CountTestsTest(unittest.TestCase):
             )
             saved = sys.modules.pop("test_validate", None)
             try:
-                with mock.patch.object(sync_readme, "REPO_ROOT", root):
-                    with self.assertRaisesRegex(RuntimeError, "test discovery failed"):
-                        sync_readme.count_tests()
+                with (
+                    mock.patch.object(sync_readme, "REPO_ROOT", root),
+                    self.assertRaisesRegex(RuntimeError, "test discovery failed"),
+                ):
+                    sync_readme.count_tests()
             finally:
                 if saved is not None:
                     sys.modules["test_validate"] = saved
